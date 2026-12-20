@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="66" viewBox="0 0 50 66" shape-rendering="crispEdges">
+  <defs>
+    <g id="caster">
+      <!-- Brass post, swivel bearing and trailing rubber wheel. -->
+      <path fill="#111329" d="M3 0h8v11h1v3H9v3H4v-4H3z"/>
+      <path fill="#92483a" d="M4 0h6v10H4z"/>
+      <path fill="#ea953e" d="M4 0h4v10H4z"/>
+      <path fill="#ffdc70" d="M4 4h1v5H4z"/>
+      <path fill="#542738" d="M4 3h6v1H4z"/>
+      <path fill="#64738e" d="M3 10h8v2H3zM5 12h4v3H5z"/>
+      <path fill="#dfe6e7" d="M3 10h6v1H3zM5 12h2v1H5z"/>
+      <path fill="#0a1022" d="M3 12h4v1h2v2h1v4H9v2H7v1H3v-1H1v-2H0v-4h1v-2h2z"/>
+      <path fill="#425170" d="M3 13h4v1h1v1h1v4H8v1H7v1H3v-1H2v-1H1v-4h1v-1h1z"/>
+      <path fill="#97acc1" d="M3 13h4v1H3zM2 14h1v1H2zM1 15h1v3H1z"/>
+      <path fill="#191c36" d="M3 15h4v4H3zM3 20h4v1H3zM7 19h1v1H7zM8 17h1v2H8z"/>
+      <path fill="#8195ae" d="M7 12h2v3H8v2H6v2H4v-3h1v-1h1v-1h1z"/>
+      <path fill="#ffcf62" d="M4 16h2v2H4z"/>
+      <path fill="#fff8cb" d="M4 16h1v1H4z"/>
+    </g>
+    <g id="stud">
+      <path fill="#774033" d="M0 0h3v3H0z"/>
+      <path fill="#ffdc6b" d="M0 0h2v2H0z"/>
+      <path fill="#fff7bf" d="M0 0h1v1H0z"/>
+    </g>
+  </defs>
+
+  <!-- Far wheels sit behind the low stretcher. -->
+  <use href="#caster" x="0" y="40"/>
+  <use href="#caster" x="27" y="40"/>
+  <path fill="#111329" d="M9 49h35v5H9z"/>
+  <path fill="#995239" d="M10 50h33v2H10z"/>
+  <path fill="#e39540" d="M10 50h33v1H10z"/>
+  <use href="#caster" x="9" y="44"/>
+  <use href="#caster" x="36" y="44"/>
+
+  <!-- Sloping slotted lid. -->
+  <path fill="#101328" d="M2 1h37v2h3v2h3v2h3v2h2v7h-2v24h1v7H9v-1H7v-1H4v-1H1v-5h1V13H0V3h2z"/>
+  <path fill="#df8632" d="M2 3h36v1h3v2h3v2h3v2H10V9H8V7H5V5H2z"/>
+  <path fill="#ffc45a" d="M3 3h34v1h3v2h3v2h2v1H10V8H8V6H5V4H3z"/>
+  <path fill="#fff5b1" d="M3 3h33v1H3zM10 8h34v1H10z"/>
+  <path fill="#f6a83d" d="M7 4h6v1h2v2h2v1h-6V7H9V5H7zM32 4h3v1h3v2h2v1h-4V7h-2V5h-2z"/>
+  <path fill="#984225" d="M12 4h20v1h2v2H14V6h-2z"/>
+  <path fill="#271c32" d="M13 4h18v1h2v1H14V5h-1z"/>
+
+  <!-- Bronze side and box face. -->
+  <path fill="#703141" d="M2 6h2v2h3v2h2v5H7v-1H5v-1H2zM4 16h3v1h2v24H7v-1H4zM3 40h2v1h3v1h1v2H6v-1H3z"/>
+  <path fill="#bd6634" d="M2 6h2v2h3v2h2v2H7v-1H5v-1H3V9H2zM4 17h2v22H4zM7 18h1v21H7z"/>
+  <path fill="#ffcc59" d="M10 10h38v4H10zM11 16h35v24H11zM11 41h36v4H11z"/>
+  <path fill="#ffec91" d="M10 10h38v1H10zM11 11h3v2h-3zM11 41h36v1H11zM11 16h2v24h-2z"/>
+  <path fill="#a25432" d="M10 14h38v1H10zM11 16h35v2H11zM45 18h1v22h-1zM11 44h36v1H11z"/>
+  <path fill="#e28c33" d="M15 11h4v2h-4zM39 11h5v2h-5zM13 19h30v20H13zM14 42h8v2h-8zM38 42h7v2h-7z"/>
+  <path fill="#ffd966" d="M14 20h28v18H14z"/>
+  <path fill="#fff3ac" d="M15 20h26v1H15zM14 21h1v16h-1z"/>
+  <path fill="#f7b03c" d="M40 23h2v15H22v-1h3v-2h3v-2h3v-2h3v-2h2v-2h2v-2h2z"/>
+  <path fill="#b66c35" d="M13 38h30v1H13zM42 20h1v18h-1z"/>
+  <use href="#stud" x="15" y="21"/>
+  <use href="#stud" x="38" y="21"/>
+  <use href="#stud" x="15" y="34"/>
+  <use href="#stud" x="38" y="34"/>
+  <path fill="#713034" d="M27 19h3v2h5v3h-9v1h-1v2h8v1h2v2h1v3h-1v2h-2v1h-3v2h-3v-2h-6v-3h10v-1h1v-2h-8v-1h-2v-1h-1v-4h1v-2h2v-1h3z"/>
+  <path fill="#3c2331" d="M27 19h3v2h5v2H25v1h-1v3h8v1h2v1h-9v-1h-2v-1h-1v-3h1v-2h2v-1h2zM21 33h10v-1h1v-2h2v3h-1v1H21zM27 36h3v1h-3z"/>
+  <path fill="#723a2f" d="M27 23h2v4h-2zM27 30h2v3h-2z"/>
+</svg>
