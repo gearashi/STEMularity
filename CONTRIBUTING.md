@@ -18,7 +18,7 @@ The example is fictional. Keep it out of real submissions. The [kit walkthrough]
 
 ## Prepare your proposal
 
-1. Pick an eligible entry from the [problem list](https://gearashi.github.io/STEMularity/#page=list). Check existing map items and [pull requests](https://github.com/gearashi/STEMularity/pulls) for overlap. Open **Contribute** and download **Starter JSON**. You can also copy [starter.json](community/starter.json) and fill in the exact public ID and title.
+1. Pick an eligible entry from the [problem list](https://stemularity.github.io/#page=list). Check existing map items and [pull requests](https://github.com/gearashi/STEMularity/pulls) for overlap. Open **Contribute** and download **Starter JSON**. You can also copy [starter.json](community/starter.json) and fill in the exact public ID and title.
 2. Save a working copy as `contribution.json`. Use a public alias, state the question precisely and identify the part you checked. Keep `stage` at `draft` while working. Add only material you can support. Identify AI assistance, tools used and which steps you checked yourself.
 3. Follow the [method](community/METHOD.md) for your evidence. Keep cited editions distinct. Record gaps and objections even when a later approach works.
 
