@@ -1,0 +1,156 @@
+[
+  {
+    "id": "openalex",
+    "name": "OpenAlex",
+    "scope": "all",
+    "description": "Journal records, repositories and citation links.",
+    "template": "https://api.openalex.org/works?search={query}&per-page=100&sort=relevance_score%3Adesc&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cauthorships%2Cprimary_location%2Copen_access%2Cbest_oa_location%2Crelevance_score",
+    "docs": "https://help.openalex.org/api/authentication/",
+    "access": "Free first page",
+    "note": "Keys are required for cursor paging. Check the daily budget and rate headers. Stay within the free allowance.",
+    "group": "existing"
+  },
+  {
+    "id": "s2",
+    "name": "Semantic Scholar",
+    "scope": "all",
+    "description": "Paper discovery, citation paths and influential references.",
+    "template": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query={query}&sort=citationCount%3Adesc&fields=title%2Cyear%2CpublicationDate%2CexternalIds%2CopenAccessPdf%2Cvenue%2Cauthors%2Curl%2CpublicationTypes",
+    "docs": "https://www.semanticscholar.org/product/api",
+    "access": "Shared quota",
+    "note": "Anonymous capacity is shared. New API keys start at one request per second. Keep credentials out of links.",
+    "group": "existing"
+  },
+  {
+    "id": "crossref",
+    "name": "Crossref",
+    "scope": "all",
+    "description": "Journal and conference DOI records, editions and corrections.",
+    "template": "https://api.crossref.org/works?query.bibliographic={query}&rows=25&select=DOI%2Ctitle%2Cauthor%2Cissued%2Ctype%2Ccontainer-title%2CURL%2Clink%2Clicense%2Crelation%2Cscore",
+    "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication",
+    "access": "Public metadata",
+    "note": "Public list queries have a ceiling of one per second with one outstanding request. Follow current response headers.",
+    "group": "existing"
+  },
+  {
+    "id": "hal",
+    "name": "HAL",
+    "scope": "all",
+    "description": "Manuscripts and institutional research deposits.",
+    "template": "https://api.archives-ouvertes.fr/search/?q={query}&rows=100&wt=json&fl=docid%2ChalId_s%2Curi_s%2Ctitle_s%2CauthFullName_s%2CproducedDate_s%2CdocType_s%2CdoiId_s%2CarxivId_s%2CfileMain_s%2CopenAccess_bool%2CjournalTitle_s%2Cabstract_s",
+    "docs": "https://api.archives-ouvertes.fr/docs/search",
+    "access": "Public metadata",
+    "note": "Check each version and its access terms. Keep requests individual.",
+    "group": "existing"
+  },
+  {
+    "id": "europepmc",
+    "name": "Europe PMC",
+    "scope": "health",
+    "description": "Biomedical literature, abstracts and linked open articles.",
+    "template": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={query}&format=json&pageSize=100&resultType=lite",
+    "docs": "https://europepmc.org/RestfulWebService",
+    "access": "Public metadata",
+    "note": "Use individual metadata requests. Full text availability varies.",
+    "group": "existing"
+  },
+  {
+    "id": "doaj",
+    "name": "DOAJ",
+    "scope": "all",
+    "description": "Open access journal articles.",
+    "template": "https://doaj.org/api/search/articles/{query}?pageSize=100",
+    "docs": "https://doaj.org/api/v3/docs",
+    "access": "Public metadata",
+    "note": "Use the public article search. Check access conditions and licensing per record.",
+    "group": "existing"
+  },
+  {
+    "id": "datacite",
+    "name": "DataCite",
+    "scope": "all",
+    "description": "Datasets, software, reports and related DOI versions.",
+    "template": "https://api.datacite.org/dois?query={query}&page%5Bsize%5D=100&fields%5Bdois%5D=doi%2Ctitles%2Ccreators%2CpublicationYear%2Cpublisher%2Ctypes%2Curl%2Cdescriptions%2Csubjects%2Ccreated%2CrelatedIdentifiers%2Cidentifiers",
+    "docs": "https://support.datacite.org/docs/rate-limit",
+    "access": "Public metadata",
+    "note": "Unidentified clients share 500 requests per five minutes per IP.",
+    "group": "existing"
+  },
+  {
+    "id": "dblp",
+    "name": "dblp",
+    "scope": "computing",
+    "description": "Computer science papers and conference proceedings.",
+    "template": "https://api.dblp.org/v1/search/publ/api?q={query}&format=json&h=25",
+    "docs": "https://blog.dblp.org/2026/12/16/introducing-our-new-dedicated-home-for-automated-api-access-to-dblp/",
+    "access": "Public metadata",
+    "note": "Anonymous API access allows one request per second and 600 per day.",
+    "group": "new"
+  },
+  {
+    "id": "zbmath",
+    "name": "zbMATH Open",
+    "scope": "mathematics",
+    "description": "Mathematical bibliography, reviews, classifications and older literature.",
+    "template": "https://zbmath.org/?q={query}",
+    "docs": "https://api.zbmath.org/v1/static/terms-and-conditions.html",
+    "access": "Manual search",
+    "note": "Search the public website by hand. The separate API requires acceptance of terms. Respect attribution and record licenses.",
+    "group": "new"
+  },
+  {
+    "id": "inspire",
+    "name": "INSPIRE",
+    "scope": "physics",
+    "description": "High-energy physics papers, preprints and conference literature.",
+    "template": "https://inspirehep.net/api/literature?q={query}&size=25",
+    "docs": "https://github.com/inspirehep/rest-api-doc",
+    "access": "Public metadata",
+    "note": "Up to 15 requests in five seconds per IP. Wait at least five seconds after a 429 response.",
+    "group": "new"
+  },
+  {
+    "id": "osti",
+    "name": "OSTI.GOV",
+    "scope": "engineering",
+    "description": "US Department of Energy research, reports and data records.",
+    "template": "https://www.osti.gov/api/v1/records?q={query}&rows=20",
+    "docs": "https://www.osti.gov/api/v1/docs",
+    "access": "Public metadata",
+    "note": "Use individual record searches. Read the access statement on each result.",
+    "group": "new"
+  },
+  {
+    "id": "loc",
+    "name": "Library of Congress",
+    "scope": "books",
+    "description": "Digitized books, historical sources and collection records.",
+    "template": "https://www.loc.gov/search/?q={query}&fo=json&c=25",
+    "docs": "https://www.loc.gov/apis/json-and-yaml/working-within-limits/",
+    "access": "Public metadata",
+    "note": "No more than 20 requests per minute. Limits can fall during busy periods. Digital collections cover only part of the catalogue.",
+    "group": "new"
+  },
+  {
+    "id": "openaire",
+    "name": "OpenAIRE Graph",
+    "scope": "all",
+    "description": "Research publications, data, software and repository copies.",
+    "template": "https://api.openaire.eu/graph/v4/research-products?search={query}&pageSize=25",
+    "docs": "https://graph.openaire.eu/docs/apis/graph-api-v4/",
+    "access": "Public metadata",
+    "note": "Use the public endpoint individually. Recheck service limits before any automated use.",
+    "group": "new"
+  },
+  {
+    "id": "zenodo",
+    "name": "Zenodo",
+    "scope": "all",
+    "description": "Research deposits including preprints, reports, datasets and software.",
+    "template": "https://zenodo.org/api/records?q={query}&size=25&sort=bestmatch",
+    "docs": "https://developers.zenodo.org/",
+    "access": "Public metadata",
+    "note": "Check the exact version DOI and access conditions. Record related datasets and software separately.",
+    "group": "existing"
+  }
+]

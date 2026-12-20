@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STEMularity community contribution v1",
+  "description": "One data-only proposal for one problem. Run validate.py for ordered dependencies, coverage, review and privacy checks.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "stemularity.contribution.v1"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "submitted",
+        "checked"
+      ]
+    },
+    "problem": {
+      "$ref": "#/$defs/problem"
+    },
+    "contributor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "searches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/search"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "still_to_fetch": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fetch"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "format",
+    "stage",
+    "problem",
+    "searches",
+    "documents",
+    "items",
+    "routes",
+    "still_to_fetch",
+    "reviews"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "problem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "statement": {
+          "type": "string",
+          "maxLength": 10000
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "statement"
+      ],
+      "additionalProperties": false
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "format": "date"
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "database",
+        "query",
+        "date",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "PDF",
+            "DjVu",
+            "HTML",
+            "PostScript",
+            "print"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^(whole|[Cc]hapters? .+)$"
+        },
+        "units": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20000
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "unit",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20000
+        },
+        "reader": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "format": "date"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "card": {
+          "type": "object",
+          "properties": {
+            "result": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "open_left": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "result",
+            "method",
+            "dependencies",
+            "checks",
+            "issues",
+            "open_left"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "ref",
+        "citation",
+        "edition",
+        "format",
+        "scope",
+        "units",
+        "notes",
+        "reader",
+        "date",
+        "card"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "claimed",
+            "note",
+            "tool",
+            "evidence",
+            "group",
+            "proved",
+            "refuted"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "equations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "doc": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 192,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+              },
+              "unit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20000
+              },
+              "how": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "doc",
+              "unit",
+              "how"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "parent",
+        "status",
+        "title",
+        "summary",
+        "equations",
+        "checks",
+        "sources",
+        "depends_on"
+      ],
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "approach": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "obstruction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "test": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "stop": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "item",
+        "approach",
+        "boundary",
+        "obstruction",
+        "change",
+        "test",
+        "stop"
+      ],
+      "additionalProperties": false
+    },
+    "fetch": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "needed_for": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "paywalled": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "save_as": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^STF [^/\\\\:*?\"<>|]+\\.[A-Za-z0-9]+$"
+        }
+      },
+      "required": [
+        "ref",
+        "citation",
+        "needed_for",
+        "source",
+        "paywalled",
+        "save_as"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "format": "date"
+        },
+        "digest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "revise"
+          ]
+        },
+        "findings": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "reviewer",
+        "date",
+        "digest",
+        "verdict",
+        "findings"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

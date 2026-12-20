@@ -1,0 +1,13 @@
+Project STEMularity · Community catalogue · 19 December 2026
+
+Source labels and issue numbers point back to the relevant lists. They are starting points for checking equivalence, editions and later progress. No listing implies endorsement by the original authors. An unknown status means the project has no firm assessment in this edition. The same mathematical question can occur in more than one source.
+
+The project catalogue includes records referring to the Kourovka Notebook (issue 21, 1401.0300v51), Ben Green’s list of open problems, American Institute of Mathematics problem lists, Open Problem Garden, Open Problems in Topology I and II, formal-conjectures, Left to Solve and TheoremDB. Other numbered entries refer to Guy, Unsolved Problems in Number Theory, Brass, Moser and Pach, Research Problems in Discrete Geometry, Croft, Falconer and Guy, Unsolved Problems in Geometry, Klee and Wagon, Old and New Unsolved Problems in Plane Geometry and Number Theory, and the Erlagol Notebook.
+
+Titles, item labels and numbers are catalogue metadata. A short label may cover one part of a problem. Map entries preserve project notes and evidence from earlier working editions. Check the associated literature and identify the exact scope before relying on any claim. Some editions omit internal material.
+
+The P vs NP graph is a local snapshot derived from OpenGoat (https://opengoat.com/pnp and https://opengoat.com/feed.atom). Its marks record OpenGoat activity. They do not certify a proof. Use the linked records for the authors’ original wording and later revisions. TheoremDB identifiers refer to the original problem and review records on TheoremDB.
+
+ColdHarvest entries in the main catalogue refer to https://coldharvest.io/catalog. Derived topic tags, source identifiers and aliases refer to a December 2026 snapshot. The tags identify topics for comparison. Links by heading or source number leave the individual questions and verdicts subject to independent checking. The original statements and the source’s status labels stay on ColdHarvest. The On-Line Encyclopedia of Integer Sequences (https://oeis.org/) is credited for OEIS sequence references.
+
+The project’s original notes are attributed to Project STEMularity, https://github.com/gearashi/STEMularity, under CC BY 4.0. External sources retain their respective rights and terms. See licenses.txt for the project, art, code and font notices.

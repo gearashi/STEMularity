@@ -1,0 +1,15 @@
+{
+  "format": "stemularity.contribution.v1",
+  "stage": "draft",
+  "problem": {
+    "id": "example.odd-sums",
+    "title": "Sums of odd numbers",
+    "statement": ""
+  },
+  "searches": [],
+  "documents": [],
+  "items": [],
+  "routes": [],
+  "still_to_fetch": [],
+  "reviews": []
+}

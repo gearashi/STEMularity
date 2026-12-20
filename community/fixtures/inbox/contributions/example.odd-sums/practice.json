@@ -1,0 +1,23 @@
+{
+  "format": "stemularity.contribution.v1",
+  "stage": "submitted",
+  "problem": {
+    "id": "example.odd-sums",
+    "title": "Sums of odd numbers",
+    "statement": "Practice only. Can consecutive differences characterize the sum?"
+  },
+  "searches": [
+    {
+      "database": "Bundled example",
+      "query": "odd numbers",
+      "date": "2026-12-19",
+      "outcome": "One example. No external query."
+    }
+  ],
+  "documents": [],
+  "items": [],
+  "routes": [],
+  "still_to_fetch": [],
+  "reviews": [],
+  "contributor": "practice"
+}

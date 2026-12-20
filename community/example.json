@@ -1,0 +1,133 @@
+{
+  "format": "stemularity.contribution.v1",
+  "stage": "submitted",
+  "problem": {
+    "id": "example.odd-sums",
+    "title": "Sums of odd numbers",
+    "statement": "For all integers n ≥ 0, does the sum of the first n positive odd numbers equal n²? This example illustrates a known elementary identity."
+  },
+  "searches": [
+    {
+      "database": "Bundled practice collection",
+      "query": "odd numbers",
+      "date": "2026-12-19",
+      "outcome": "One teaching note in this kit, edition 1. No external lookup."
+    }
+  ],
+  "documents": [
+    {
+      "ref": "sample-1",
+      "citation": "STEMularity classroom example, Why odd numbers build squares",
+      "edition": "Edition 1, sample.html",
+      "format": "HTML",
+      "scope": "whole",
+      "units": 2,
+      "notes": [
+        {
+          "unit": 1,
+          "note": "§1 compares three partial sums with squares. It gives no bound for a general index."
+        },
+        {
+          "unit": 2,
+          "note": "§2 adds a column of n dots and a row including the new corner. The increment is 2n + 1. The empty square gives the initial value."
+        }
+      ],
+      "reader": "practice-writer",
+      "date": "2026-12-19",
+      "card": {
+        "result": "For each nonnegative integer n, adding 2n+1 changes n² into (n+1)².",
+        "method": "Start with an empty grid and count each added cell once. Summing the increments makes the interior differences cancel.",
+        "dependencies": [
+          "Counting disjoint sets by adding their sizes."
+        ],
+        "checks": [
+          "For n=0 check that the first step adds exactly one dot.",
+          "Locate the new corner and count it once. Expand (n+1)² to check the difference."
+        ],
+        "issues": [],
+        "open_left": "This argument starts at the first positive odd integer. A different starting index changes the sum."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "demo.trials",
+      "parent": "example.odd-sums",
+      "status": "evidence",
+      "title": "Check the first three values",
+      "summary": "The totals at n=1,2,3 agree with the proposed formula. They give a quick test of the starting index. More finite trials would leave the universal quantifier unresolved.",
+      "equations": [
+        "1 + 3 + 5 = 9 = 3²"
+      ],
+      "checks": [],
+      "sources": [
+        {
+          "doc": "sample-1",
+          "unit": 1,
+          "how": "Use the first three totals as a check on indexing."
+        }
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "demo.increment",
+      "parent": "example.odd-sums",
+      "status": "claimed",
+      "title": "Compare consecutive partial sums",
+      "summary": "The partial sum starts at zero. If its value after n steps is n², its next term is 2n+1. That adds a column and a row with the shared corner counted once, yielding (n+1)².",
+      "equations": [
+        "S₀ = 0",
+        "Sₙ₊₁ − Sₙ = 2n + 1 = (n+1)² − n²"
+      ],
+      "checks": [
+        "Confirm the empty sum and start the odd terms at one.",
+        "Show the added cells are disjoint for every n ≥ 0.",
+        "Conclude by induction, including n=0."
+      ],
+      "sources": [
+        {
+          "doc": "sample-1",
+          "unit": 2,
+          "how": "The array gives the increment at every integer index, independently of the observed trials."
+        }
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "demo.shift",
+      "parent": "example.odd-sums",
+      "status": "open",
+      "title": "Change the first index",
+      "summary": "As a practice extension, determine the sum of n consecutive odd numbers starting at 2m+1 for integers m,n ≥ 0. Identify when the result still equals n². This is a teaching question, with no claim of research novelty.",
+      "equations": [],
+      "checks": [],
+      "sources": [],
+      "depends_on": [
+        "demo.increment"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "item": "demo.shift",
+      "approach": "Reuse the zero-based formula for the shifted sum.",
+      "boundary": "The earlier argument assumes the first term is one.",
+      "obstruction": "With m=1 and n=1 the sum is 3, while n²=1.",
+      "change": "Compare the larger square with an initial square of side m. Remove the first m terms.",
+      "test": "Check m=0, n=0 and m=n=1, then compare successive differences for arbitrary n.",
+      "stop": "the candidate gives a nonzero empty sum or the wrong increment at a single index."
+    }
+  ],
+  "still_to_fetch": [
+    {
+      "ref": "demo-supplement",
+      "citation": "Fictional practice supplement, Grid shifts (2026). Demonstration only. Never request this work.",
+      "needed_for": "demo.shift",
+      "source": "Training example only. A real request would include the edition and library route.",
+      "paywalled": "unknown",
+      "save_as": "STF Odd sums Practice 2026 Grid shifts.pdf"
+    }
+  ],
+  "reviews": [],
+  "contributor": "practice-writer"
+}
