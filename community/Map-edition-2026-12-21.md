@@ -12,6 +12,6 @@ The catalogue labels reflect project assessments. A solved label can cover a spe
 
 ## Offline copies
 
-When connected, open **Settings → Offline maps → Check now** and reload after the update is saved. The [data feed](https://stemularity.github.io/maps-update-v1.json) has revision **2026122101**. Earlier desktop builds keep their original interface. Use the website for the additional prompt buttons on the [imbalance](https://stemularity.github.io/#map=math.co.imbalance-conjecture-graphic-edge-imbalances) and [reloid](https://stemularity.github.io/#map=math.gn.direct-product-of-reloids-is-a-complete-lattice-homomorphism) maps.
+When connected, open **Settings → Offline maps → Check now** and reload after the update is saved. The [data feed](https://stemularity.github.io/maps-update-v1.json) has revision **2026122101**. [Desktop 0.1.1](https://github.com/gearashi/STEMularity/releases/tag/v0.1.1-desktop.20261221) includes this snapshot and restores the extra **Copy prompt** buttons on the [imbalance](https://stemularity.github.io/#map=math.co.imbalance-conjecture-graphic-edge-imbalances) and [reloid](https://stemularity.github.io/#map=math.gn.direct-product-of-reloids-is-a-complete-lattice-homomorphism) maps. If you use 0.1.0, download the new app to get the interface fix. Data updates alone keep the original interface.
 
 [Public snapshot](https://github.com/gearashi/STEMularity/tree/adc3be48514ff8decf24101392076c026f97b008) · [Report a correction](https://github.com/gearashi/STEMularity/issues/new/choose) · [Contribution guide](../CONTRIBUTING.md)

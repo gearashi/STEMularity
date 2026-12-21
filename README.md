@@ -10,7 +10,7 @@ Imagine checking the first million terms of a sequence and finding no zero. What
 
 ## Work offline
 
-[Choose a Windows, macOS or Linux download](https://github.com/gearashi/STEMularity/releases/tag/v0.1.0-desktop.20261221) and open the app in its own window. The first launch includes a copy of the maps. When you're online, the app checks the website’s published data at startup, on reconnect and every six hours. It saves verified updates for your next offline session. If you’re working, choose **New maps saved · Reload maps** when you’re ready. **Settings → Offline maps** shows the revision, automatic updates and **Check now**.
+[Choose a Windows, macOS or Linux download](https://github.com/gearashi/STEMularity/releases/latest) and open the app in its own window. The first launch includes a copy of the maps. When you're online, the app checks the website’s published data at startup, on reconnect and every six hours. It saves verified updates for your next offline session. If you’re working, choose **New maps saved · Reload maps** when you’re ready. **Settings → Offline maps** shows the revision, automatic updates and **Check now**.
 
 Optional translations need a first download. Source websites and GitHub submissions require a connection. The release page includes system requirements, checksums and testing notes. Windows builds are unsigned and macOS lacks Developer ID signing and notarization. Only Windows x64 has been tested on its target platform.
 
