@@ -1,4 +1,4 @@
-Project STEMularity · Community catalogue · 19 December 2026
+Project: STEMularity · Community catalogue · 19 December 2026
 
 Source labels and issue numbers point back to the relevant lists. They are starting points for checking equivalence, editions and later progress. No listing implies endorsement by the original authors. An unknown status means the project has no firm assessment in this edition. The same mathematical question can occur in more than one source.
 
@@ -10,4 +10,4 @@ The P vs NP graph is a local snapshot derived from OpenGoat (https://opengoat.co
 
 ColdHarvest entries in the main catalogue refer to https://coldharvest.io/catalog. Derived topic tags, source identifiers and aliases refer to a December 2026 snapshot. The tags identify topics for comparison. Links by heading or source number leave the individual questions and verdicts subject to independent checking. The original statements and the source’s status labels stay on ColdHarvest. The On-Line Encyclopedia of Integer Sequences (https://oeis.org/) is credited for OEIS sequence references.
 
-The project’s original notes are attributed to Project STEMularity, https://github.com/gearashi/STEMularity, under CC BY 4.0. External sources retain their respective rights and terms. See licenses.txt for the project, art, code and font notices.
+The project’s original notes are attributed to Project: STEMularity, https://github.com/gearashi/STEMularity, under CC BY 4.0. External sources retain their respective rights and terms. See licenses.txt for the project, art, code and font notices.
