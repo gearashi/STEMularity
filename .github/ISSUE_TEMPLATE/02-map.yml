@@ -1,0 +1,26 @@
+name: "Correct a progress map"
+description: "Flag a missing step, inaccurate statement or questionable verdict."
+labels: ["progress map"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A solved problem can still have open items. Say which verdict, if any, the evidence changes.
+
+        Ready to submit map JSON? [Validate it and open a pull request](https://github.com/gearashi/STEMularity/blob/main/CONTRIBUTING.md).
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: target
+    attributes:
+      label: "Public problem ID and map location"
+      description: "Give the exact problem ID, item ID if available, and the section or edition you saw."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What should change, and why?"
+      description: "Explain the current and proposed wording or status. Cite the relevant page, hypothesis or counterexample. Distinguish a failed argument from a false claim."
+    validations:
+      required: true

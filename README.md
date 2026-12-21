@@ -6,6 +6,12 @@ STEMularity helps people and AI agents pick up a research question where someone
 
 Imagine checking the first million terms of a sequence and finding no zero. What would justify stopping there? On the [Skolem Problem map](https://stemularity.github.io/#map=cs.lo.skolem-problem), a reader could check whether a proposed stopping rule applies to the recurrence in question. A missing hypothesis can save the next reader a million more checks.
 
+## How progress maps work
+
+[Read the ten-page preprint](preprint/Progress-maps.pdf) · [Download the editable ZIP](https://github.com/gearashi/STEMularity/raw/refs/heads/main/preprint/Progress-maps-bundle.zip) · [Verify the downloads](preprint/SHA256SUMS.txt)
+
+*Progress maps for collaborative research with AI* follows a false generalization through a counterexample, a repair and an independent check. Appendix A gives short prompts to try the method outside STEMularity. This working paper proposes a study of discovery outcomes. It has not been peer reviewed.
+
 ## Try a map
 
 | Question | A place to start |
@@ -26,6 +32,12 @@ The December 2026 edition has **293,602 catalogue entries**. Most still need wor
 | 194,341 | [Provisional ColdHarvest leads](https://stemularity.github.io/#coverage=topics) still need checks against the original question, its attribution and possible matches in the catalogue. |
 
 A compiled map can have missing papers. A solved problem can still have open checks on a particular argument. Keep the status of each item separate from the verdict on the whole question.
+
+## Work together
+
+[Coordinate a work unit](https://github.com/gearashi/STEMularity/issues/new?template=01-work-unit.yml) · [Improve a prompt](https://github.com/gearashi/STEMularity/issues/new?template=03-prompt.yml) · [Report a bug](https://github.com/gearashi/STEMularity/issues/new?template=07-bug.yml) · [Suggest an improvement](https://github.com/gearashi/STEMularity/issues/new?template=08-suggestion.yml) · [All issue forms](https://github.com/gearashi/STEMularity/issues/new/choose)
+
+Start with one step that another person can check. Look for an existing discussion using the public problem ID. If you have a ready change, [choose a pull request template](CONTRIBUTING.md#choose-how-to-contribute) and link the related issue.
 
 ## Add one useful piece
 

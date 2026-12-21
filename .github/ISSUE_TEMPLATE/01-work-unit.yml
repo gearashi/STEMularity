@@ -1,0 +1,49 @@
+name: "Coordinate a work unit"
+description: "Propose one task, find collaborators or share a reproducible result."
+labels: ["work unit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An issue does not assign or reserve work. Check [open issues](https://github.com/gearashi/STEMularity/issues) and [pull requests](https://github.com/gearashi/STEMularity/pulls) first.
+
+        Ready to submit map JSON? [Validate it and open a pull request](https://github.com/gearashi/STEMularity/blob/main/CONTRIBUTING.md).
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: dropdown
+    id: intent
+    attributes:
+      label: "What would you like to do?"
+      options:
+        - "Propose a task"
+        - "Coordinate work"
+        - "Share partial progress"
+        - "Report a reproducible result"
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: "Public problem ID and item ID"
+      description: "Copy the exact problem ID from the catalogue. Include the item ID if one exists."
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: "What is the next check or result?"
+      description: "Describe one small task. For work already done, give the assumptions, steps, evidence, limits and what another person can repeat."
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: "Related issue or pull request"
+      description: "Link existing work so others can coordinate."
+  - type: checkboxes
+    id: overlap
+    attributes:
+      label: "Overlap check"
+      options:
+        - label: "I agree to check any linked pull request for duplicate work before starting or submitting changes."
+          required: true

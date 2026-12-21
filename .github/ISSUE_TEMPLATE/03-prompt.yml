@@ -1,0 +1,24 @@
+name: "Improve a prompt"
+description: "Report missing context, confusing instructions or a model recommendation."
+labels: ["prompt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the issue in your own words. A short example using public information is enough.
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: target
+    attributes:
+      label: "Which prompt or recommendation?"
+      description: "Give the exact public problem and item IDs, prompt code or Quick start action, as applicable."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What could the prompt do better?"
+      description: "Explain what was unclear or missing and how someone could check the improvement. Include the model and version if relevant."
+    validations:
+      required: true

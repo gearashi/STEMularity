@@ -1,0 +1,33 @@
+name: "Suggest or correct a source"
+description: "Add a citation, identify a missing edition or report an access issue."
+labels: ["sources"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A reference can help even if you cannot access the full text. State exactly what you read. Mark unavailable editions for **Still to Fetch**.
+
+        Ready to submit map JSON? [Validate it and open a pull request](https://github.com/gearashi/STEMularity/blob/main/CONTRIBUTING.md).
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: target
+    attributes:
+      label: "Public problem ID"
+      description: "Use the exact catalogue ID. Include the item ID or source reference when available."
+    validations:
+      required: true
+  - type: textarea
+    id: citation
+    attributes:
+      label: "Which work or edition?"
+      description: "Give the title, authors, year and version as far as known. Include a DOI, arXiv ID with version, or public publisher or library record."
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: "How does it affect the map?"
+      description: "Name the claim, page or gap it may address. Mention any correction, access barrier or uncertainty."
+    validations:
+      required: true

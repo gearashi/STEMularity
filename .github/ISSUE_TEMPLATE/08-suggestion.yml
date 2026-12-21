@@ -1,0 +1,22 @@
+name: "Suggest an improvement"
+description: "Share a feature idea or a simpler way to use the project."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Focus on one change. A concrete example makes it easier to compare possible solutions.
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What would you like to do more easily?"
+      description: "Describe who needs this, what gets in the way today and what a successful change would look like."
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "Related page or issue"
+      description: "Link a public example if useful."

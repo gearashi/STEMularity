@@ -1,0 +1,24 @@
+name: "Request or report a review"
+description: "Ask for a second reader or document a specific objection."
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep feedback tied to the exact revision. For an open pull request, leave line-specific comments there. See the [review guide](https://github.com/gearashi/STEMularity/blob/main/community/REVIEW.md).
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: revision
+    attributes:
+      label: "Public revision to review"
+      description: "Give the pull request and commit or proposal digest, or the exact public problem ID, item ID and map edition."
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: "Which step needs review?"
+      description: "Identify the claim, assumption or source page. For a finding, describe what you independently checked, how to repeat it and what remains uncertain."
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+name: "Report a bug"
+description: "Describe a reproducible problem with the website, app or contributor tools."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a small public example. Leave security-sensitive details out of public reports.
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: environment
+    attributes:
+      label: "Where did it happen?"
+      description: "Name the page or tool, browser or app version and operating system. Include the public problem ID if relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can we reproduce it?"
+      description: "List the shortest steps, what you expected and what happened. Include only the relevant error text after removing personal details and local paths."
+    validations:
+      required: true

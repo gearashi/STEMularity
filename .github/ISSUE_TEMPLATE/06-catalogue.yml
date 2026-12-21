@@ -1,0 +1,24 @@
+name: "Update the problem catalogue"
+description: "Propose a problem, flag a duplicate or correct a title or category."
+labels: ["catalogue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For possible duplicates, compare the precise questions. Similar names can hide different hypotheses.
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: entries
+    attributes:
+      label: "Problem title or public IDs"
+      description: "For existing entries, include every relevant exact ID. For a new entry, use a short descriptive title."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "What should the catalogue show?"
+      description: "State the problem, scope and requested change. Include a public source or list number and explain any match or difference you found."
+    validations:
+      required: true

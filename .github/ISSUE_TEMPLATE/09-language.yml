@@ -1,0 +1,31 @@
+name: "Improve a translation"
+description: "Report a wording error, a missing translation or a language request."
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preserve names, units, symbols and the meaning of technical terms. Tell us if the issue changes a scientific claim.
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: input
+    id: language
+    attributes:
+      label: "Language and region"
+      description: "Name the language and any relevant regional variant."
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "Where should we look?"
+      description: "Give the screen, control or public problem and item IDs. For a new language, name the feature you would use first."
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: "What would improve the translation?"
+      description: "Describe the problem and suggest wording if possible. For a new language, describe who would use it."
+    validations:
+      required: true

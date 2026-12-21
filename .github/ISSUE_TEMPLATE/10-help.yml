@@ -1,0 +1,17 @@
+name: "Ask for help"
+description: "Get help finding a task, reading a map or using the contributor kit."
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the [contributor guide](https://github.com/gearashi/STEMularity/blob/main/CONTRIBUTING.md) for a worked example.
+
+        **This issue is public.** Leave out private information, credentials, chat transcripts and copyrighted attachments.
+  - type: textarea
+    id: question
+    attributes:
+      label: "What are you trying to do?"
+      description: "Tell us where you got stuck and what you tried. Include the page, tool or exact public problem ID when useful."
+    validations:
+      required: true

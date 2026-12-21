@@ -1,4 +1,15 @@
-# Proposed map contribution
+<!-- Choose a type below. For changes outside the map JSON format, replace this text with the appropriate template from https://github.com/gearashi/STEMularity/tree/main/.github/PULL_REQUEST_TEMPLATE. -->
+## Contribution type
+
+- [ ] Work unit or research result
+- [ ] Progress map or status correction
+- [ ] Sources or Still to Fetch
+- [ ] Prompt change
+- [ ] Contributor tool or documentation
+
+**Related issue or earlier discussion**
+
+## Proposed map contribution
 
 Copy the prompts into the pull request description. Replace the guidance with your answers and omit empty optional sections. Attach only the contribution JSON as a file change.
 
