@@ -25,7 +25,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download undefined --repo gearashi/STEMularity --pattern release-parts.zip
+          gh api repos/gearashi/STEMularity/releases/assets/913801609 -H "Accept: application/octet-stream" > release-parts.zip
+          if ($LASTEXITCODE -ne 0) { throw "Missing packaging asset." }
       - name: Verify inputs and all six output checksums
         shell: python {0}
         run: |
