@@ -1,4 +1,3 @@
-<!-- Choose a type below. For changes outside the map JSON format, replace this text with the appropriate template from https://github.com/gearashi/STEMularity/tree/main/.github/PULL_REQUEST_TEMPLATE. -->
 ## Contribution type
 
 - [ ] Work unit or research result
@@ -8,6 +7,8 @@
 - [ ] Contributor tool or documentation
 
 **Related issue or earlier discussion**
+
+For a [tool or documentation change](https://github.com/gearashi/STEMularity/blob/main/.github/PULL_REQUEST_TEMPLATE/software.md) or a [prompt change](https://github.com/gearashi/STEMularity/blob/main/.github/PULL_REQUEST_TEMPLATE/prompt.md), replace the sections below with the linked template. The remaining questions apply only to map proposals.
 
 ## Proposed map contribution
 
@@ -30,10 +31,10 @@ Describe one useful addition. Identify the document edition and the item it supp
 - What remains unchecked, disputed or inaccessible
 - Search coverage and any incomplete searches
 - Tools and AI assistance, including what a human verified independently
-- Proposal digest from `validate.py --digest`
+- Proposal digest from `python -I -B -X utf8 community/validate.py contribution.json --digest`
 - Requested review, including the first step worth challenging
 
-## Contributor checklist
+## Map JSON checklist
 
 - [ ] The proposal uses the public problem ID and is at stage `submitted`.
 - [ ] The branch adds one non-executable regular JSON file and changes nothing else.

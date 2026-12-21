@@ -13,7 +13,7 @@
 - [ ] My summaries can be shared under the project's content terms
 - [ ] No private notes, credentials, transcripts, third-party papers, scripts or generated files
 
-**Proposal digest from `community/validate.py --digest`**
+**Proposal digest from `python -I -B -X utf8 community/validate.py contribution.json --digest`**
 
 **AI assistance, checks performed independently and remaining uncertainty**
 

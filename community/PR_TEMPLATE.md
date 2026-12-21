@@ -19,7 +19,7 @@ Describe one useful addition. Identify the document edition and the item it supp
 - What remains unchecked, disputed or inaccessible
 - Search coverage and any incomplete searches
 - Tools and AI assistance, including what a human verified independently
-- Proposal digest from `validate.py --digest`
+- Proposal digest from `python -I -B -X utf8 community/validate.py contribution.json --digest`
 - Requested review, including the first step worth challenging
 
 ## Contributor checklist

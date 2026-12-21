@@ -60,6 +60,16 @@ The example is fictional. Keep it out of real submissions. The [kit walkthrough]
 
 Keep personal details, private links, credentials, local paths and original publications out of all public text. Write in your own words and share only material you can contribute under the [content terms](LICENSE-CONTENT).
 
+### Connect to an existing map item
+
+Give the live item ID, edition and link in the issue or pull request. Mention the existing ID in your written explanation if needed. A proposal can be validated offline, so its structured references stay within the file.
+
+| JSON field | Allowed targets |
+| --- | --- |
+| `parent` | The problem ID or an earlier item in this proposal |
+| `depends_on` | Distinct earlier items in this proposal. Use `[]` if there are none. |
+| `routes[].item` and `still_to_fetch[].needed_for` | The problem ID or any item in this proposal |
+
 ### Validate and submit
 
 Set `stage` to `submitted` when the proposal is ready for review. Run both commands on the final file.
@@ -69,10 +79,12 @@ python -I -B -X utf8 community/validate.py contribution.json --require submitted
 python -I -B -X utf8 community/validate.py contribution.json --digest
 ```
 
+Check that the first command prints **Valid submitted structure**. The CLI treats `--require submitted` as a minimum. Intake accepts exactly `submitted`. Reserve `checked` for independent review. Substitute the actual path to your file in both commands.
+
 The validator checks structure and internal consistency. The digest identifies the content under review. Neither command sends anything to GitHub.
 
 1. Fork [STEMularity](https://github.com/gearashi/STEMularity) and create a new branch from `main`.
-2. Add **one new JSON file** at `contributions/<problem-id>/<unique-slug>.json`. Use a lowercase filename with letters, digits and single hyphens. For example, a check on the Skolem Problem might use `contributions/cs.lo.skolem-problem/check-stopping-bound.json`. Verify the problem ID matches the file contents. Exclude previews, search outputs, scripts and attachments.
+2. Add **one new JSON file** at `contributions/<problem-id>/<unique-slug>.json`. Use a slug of at most 96 characters before `.json`, with lowercase letters, digits and single hyphens between words. Avoid reserved device names like `con` and `aux`. For example, a check on the Skolem Problem might use `contributions/cs.lo.skolem-problem/check-stopping-bound.json`. Verify the problem ID matches the file contents. Exclude previews, search outputs, scripts and attachments.
 3. Open a pull request against `gearashi/STEMularity` on `main`. Fill in the [template](.github/PULL_REQUEST_TEMPLATE.md), including the digest, unresolved questions and checks another reader can repeat. If an agent helps prepare your changes, review them before authorizing any upload.
 
 An [independent reviewer](community/REVIEW.md) checks the precise revision and its sources. A maintainer decides how accepted work appears in a later edition. Merging a proposal does not by itself change the problem’s verdict.
