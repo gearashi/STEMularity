@@ -1,0 +1,103 @@
+name: Assemble desktop files for 21 December
+on:
+  push:
+    branches:
+      - packaging/desktop-20261221
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'gearashi/STEMularity' && github.actor == 'gearashi'
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - name: Read the pinned public site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: e468cfe2157274882a316b1bd44e7bfef26363ba
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.0'
+          architecture: x64
+      - name: Get release components
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download undefined --repo gearashi/STEMularity --pattern release-parts.zip
+      - name: Verify inputs and all six output checksums
+        shell: python {0}
+        run: |
+          # Reassemble approved release files from a fixed public site tree and the non-site bytes.
+          # Input and output bytes are data only. This job never executes a packaged application.
+          from pathlib import Path
+          import hashlib,json,sys,zlib,zipfile
+          expected={
+              "STEMularity-Linux-ARM64.tar.gz": "4faba6c1d7930889a5a0b6e1a0835f4a1a20f71bc710778429e5c1e57e8ee077",
+              "STEMularity-Linux-x64.tar.gz": "ebfca840594cb57e67f2d65c2a9f98b684ddf925a7ecde214ec021338bee7b43",
+              "STEMularity-macOS.zip": "b28bdde8c614b5a808590758fd5e3720bb1840e0f8780a5353ba115c3622a23f",
+              "STEMularity-Windows-ARM64.exe": "92953b004dfeb593f828f0aeeb2f2acbbe2285ec4a0a3bdf6e3efffc724c9212",
+              "STEMularity.exe": "ebdeea5cec73c7d247d191445ef87c0fe99418c69c92a4ddf894cf6b7cfceedf",
+              "SHA256SUMS.txt": "ddebc22ba37f3f4060e4bed3b8b701bc06aadde11d3ba2b7855e2a282df9055c"
+          }
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          def verify(b,h):
+              if digest(b)!=h:raise ValueError("SHA-256 mismatch: "+digest(b))
+              return b
+          def deflate(b,n):
+              d=zlib.compressobj(-1 if n==6 else n,zlib.DEFLATED,-15)
+              if n!=6:return d.compress(b)+d.flush()
+              result=[d.compress(b[:48])]
+              pos=48
+              for offset,size in [(4096,117128224),(117145600,117423826)]:
+                  result.append(d.compress(b[pos:offset]))
+                  pos=offset+size
+                  for a in range(offset,pos,1048576):result.append(d.compress(b[a:min(a+1048576,pos)]))
+              result.append(d.flush())
+              return b''.join(result)
+          def run(source,parts,dest):
+              print(sys.version,zlib.ZLIB_RUNTIME_VERSION)
+              verify(parts.read_bytes(),"8f6344648dd64a60f7aac19409effcca8ca0d2322681636c9120b63e71ffb8b1")
+              dest.mkdir()
+              with zipfile.ZipFile(parts) as z:
+                  tail=z.read("site.bin")
+                  chunks=[]
+                  pos=0
+                  for filename,n in json.loads(z.read("index.json")):
+                      p=source/filename
+                      if not p.resolve().is_relative_to(source.resolve()):raise ValueError(filename)
+                      chunks.extend([tail[pos:pos+n],p.read_bytes()])
+                      pos+=n
+                  site=verify(b"".join(chunks+[tail[pos:]]),"83b98f1f1ed4d40d4d3636b62190f3a514c673028f2fe4218c1201922154ac09")
+                  del tail,chunks
+                  print("Website archive matches.")
+                  info=json.loads(z.read("builds.json"))
+                  for name,h in expected.items():
+                      if name=="SHA256SUMS.txt":
+                          b=z.read(name)
+                      else:
+                          level,count,_=info[name]
+                          def part(i):return z.read(name+"."+str(i))
+                          body=site.join(part(i) for i in range(1,count+1))
+                          b=part(0)+(deflate(body,level) if level else body)+part(count+1)
+                          del body
+                      print(name,len(b),digest(b),flush=True)
+                      (dest/name).write_bytes(verify(b,h))
+                      del b
+              for name,h in expected.items():verify((dest/name).read_bytes(),h)
+              print("All six files match.")
+          run(Path('site'),Path('release-parts.zip'),Path('downloads'))
+      - name: Add missing files to the existing desktop draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $r = gh api repos/gearashi/STEMularity/releases/490630907 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $r.draft -ne $true -or $r.tag_name -ne 'v0.1.0-desktop.20261221') { throw "Expected an unpublished desktop release." }
+          $names = @('SHA256SUMS.txt','STEMularity.exe','STEMularity-Windows-ARM64.exe','STEMularity-Linux-x64.tar.gz','STEMularity-Linux-ARM64.tar.gz','STEMularity-macOS.zip')
+          foreach ($name in $names) {
+            if ($r.assets.name -contains $name) { continue }
+            gh release upload 'v0.1.0-desktop.20261221' "downloads/$name" --repo gearashi/STEMularity
+            if ($LASTEXITCODE -ne 0) { throw "Could not attach $name." }
+          }
