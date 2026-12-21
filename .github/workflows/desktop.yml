@@ -1,0 +1,130 @@
+name: Verify and assemble the desktop 0.1.1 downloads
+on:
+  push:
+    branches:
+      - packaging/desktop-20261221-1
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.repository == 'gearashi/STEMularity' && github.actor == 'gearashi'
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - name: Read the pinned public site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: adc3be48514ff8decf24101392076c026f97b008
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.0'
+          architecture: x64
+      - name: Check the public tree and fetch the pinned application parts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ((git -C site rev-parse 'HEAD^{tree}') -ne 'c93efa131d61b9f2c43e6319c36a616aac2d43bd') { throw "Wrong source tree." }
+          git -C site -c core.autocrlf=false archive --format=zip -0 --output=../public.zip HEAD
+          if ($LASTEXITCODE -ne 0) { throw "Public archive unavailable." }
+          gh api repos/gearashi/STEMularity/releases/assets/914323531 -H "Accept: application/octet-stream" > stem-upload-00.part
+          if ($LASTEXITCODE -ne 0) { throw "Packaging input unavailable." }
+          gh api repos/gearashi/STEMularity/releases/assets/914324408 -H "Accept: application/octet-stream" > stem-upload-01.part
+          if ($LASTEXITCODE -ne 0) { throw "Packaging input unavailable." }
+          gh api repos/gearashi/STEMularity/releases/assets/914326665 -H "Accept: application/octet-stream" > stem-upload-02.part
+          if ($LASTEXITCODE -ne 0) { throw "Packaging input unavailable." }
+          gh api repos/gearashi/STEMularity/releases/assets/914327251 -H "Accept: application/octet-stream" > stem-upload-03.part
+          if ($LASTEXITCODE -ne 0) { throw "Packaging input unavailable." }
+      - name: Match five platform files and the checksum list to the local build
+        shell: python {0}
+        run: |
+          def compact(archive):
+              import io,zipfile,hashlib,json
+              out=io.BytesIO()
+              with zipfile.ZipFile(archive) as z,zipfile.ZipFile(out,'w') as dest:
+                  entries=sorted(f.filename for f in z.infolist() if not f.is_dir())
+                  assert len(entries)==len(set(entries))==805
+                  page=z.read('index.html')
+                  assert b'assets/index-Dr5VyPQK.js' in page
+                  assert b'translate-B-pskVCU.js' in z.read('assets/index-Dr5VyPQK.js')
+                  feed=z.read('maps-update-v1.json')
+                  assert hashlib.sha256(feed).hexdigest()=='a9ae282232c78d7576b153e39180ac97eaba15ef098c117df6b6c428fc5ed5f6'
+                  data=json.loads(feed)
+                  assert data['revision']==2026122101 and len(data['files'])==776
+                  for name in entries:
+                      if name in ('assets/index-Dg9H_aYk.js','assets/translate-CUKQbcTY.js'):continue
+                      b=z.read(name)
+                      if name in data['files']:assert hashlib.sha256(b).hexdigest()==data['files'][name]['sha256']
+                      info=zipfile.ZipInfo(name,(2026,12,21,0,0,0))
+                      info.create_system=3
+                      info.external_attr=0o100644<<16
+                      dest.writestr(info,b,compress_type=zipfile.ZIP_STORED if name.endswith('.gz') else zipfile.ZIP_DEFLATED,compresslevel=6)
+                  assert len(dest.namelist())==803 and set(data['files'])<=set(dest.namelist())
+              return out.getvalue()
+
+          from pathlib import Path
+          import hashlib,json,sys,zlib,struct,lzma
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          def verify(b,expected):
+           if digest(b)!=expected:raise ValueError("Unexpected checksum "+digest(b))
+           return b
+          def encode(body,level):
+           if not level:return body
+           d=zlib.compressobj(level if level!=6 else -1,zlib.DEFLATED,-15)
+           if level==2:return d.compress(body)+d.flush()
+           assert level==6
+           assert struct.unpack_from('>II',body)==(0xcafebabe,2)
+           parts=[d.compress(body[:48])]
+           pos=48
+           for i in (0,1):
+            offset,size=struct.unpack_from('>II',body,16+20*i)
+            assert offset>=pos and size>1024**2
+            parts.append(d.compress(body[pos:offset]))
+            pos=offset+size
+            for part in range(offset,pos,1048576):parts.append(d.compress(body[part:min(part+1048576,pos)]))
+           assert pos==len(body)
+           return b''.join(parts+[d.flush()])
+          def assemble(website,parts,expected,websha,partsha,dest):
+           site=verify(compact(website),websha)
+           blob=verify(parts.read_bytes(),partsha)
+           frames=lzma.decompress(blob)
+           start=int.from_bytes(frames[:4],'little')
+           specs=json.loads(frames[4:4+start]);pos=4+start
+           assert set(specs)==set(expected)
+           for name,meta in specs.items():
+            level,lengths=meta
+            blocks=[]
+            for size in lengths:
+             blocks.append(frames[pos:pos+size])
+             pos+=size
+            if name=='SHA256SUMS.txt':out=blocks[0]
+            else:
+             body=site.join(blocks[1:-1])
+             out=blocks[0]+encode(body,level)+blocks[-1]
+             del body
+            verify(out,expected[name])
+            if dest:
+             assert (dest/name).parent==dest
+             dest.mkdir(exist_ok=True)
+             with (dest/name).open('xb')as f:f.write(out)
+            print('Verified',name,len(out),flush=True)
+            del out
+           assert pos==len(frames)
+          parts=Path('bundle.xz')
+          parts.write_bytes(b''.join(Path(p).read_bytes() for p in ['stem-upload-00.part', 'stem-upload-01.part', 'stem-upload-02.part', 'stem-upload-03.part']))
+          assemble(Path('public.zip'),parts,{'SHA256SUMS.txt': '3d503e1dfe80a9fb0ee161b99b02ccf016a62f16ee728ab4f8ec835947aacc66', 'STEMularity-Linux-ARM64.tar.gz': '172c27ecda27cdb587ff1c13843f7d042a4f03b7acd21c2e11a5867fd4bc202c', 'STEMularity-Linux-x64.tar.gz': '50abecc8e0bd400aff5f92bccca367f145f3c1a1042059c417b280b16510acbe', 'STEMularity-macOS.zip': '4f27715359ba8d0956f7329c8fcebd131363277d5a87be797a96eae9db4879ed', 'STEMularity-Windows-ARM64.exe': '3c4bfc04bc74f58044bfac4ed554fe8b1f439e55eda450ab6184e31c096ca639', 'STEMularity.exe': '0d18ad519e4448c51761d6afa8113a6d40428e940559382710f3865219956992'},'bf0ca11a7e499ff61fa79eba636e4c876548fc4f21552e9d3d1ab74895daa9d0','4eb79f843706576301a9e65621859096bb66394c325a6933dd4845fd3bd53771',Path('downloads'))
+      - name: Add missing files to the existing desktop draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $r = gh api repos/gearashi/STEMularity/releases/490773858 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $r.draft -ne $true -or $r.tag_name -ne 'v0.1.1-desktop.20261221') { throw "Expected an unpublished desktop release." }
+          $names = @('SHA256SUMS.txt','STEMularity.exe','STEMularity-Windows-ARM64.exe','STEMularity-Linux-x64.tar.gz','STEMularity-Linux-ARM64.tar.gz','STEMularity-macOS.zip')
+          foreach ($name in $names) {
+            if ($r.assets.name -contains $name) { continue }
+            gh release upload 'v0.1.1-desktop.20261221' "downloads/$name" --repo gearashi/STEMularity
+            if ($LASTEXITCODE -ne 0) { throw "Could not attach $name." }
+          }
