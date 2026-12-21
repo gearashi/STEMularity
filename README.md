@@ -1,4 +1,4 @@
-# Project STEMularity
+# Project: STEMularity
 
 **[Open the website](https://stemularity.github.io/)** · [Browse problems](https://stemularity.github.io/#page=list) · [Contribute](CONTRIBUTING.md) · [Read the method](community/METHOD.md)
 

@@ -55,7 +55,7 @@ python -I -B community/validate.py contribution.json --require submitted
 python -I -B community/validate.py contribution.json --digest
 ```
 
-3. Review your proposed public text. [Project STEMularity](https://github.com/gearashi/STEMularity) accepts proposals through GitHub pull requests. Fork the repository if needed. Add **only the JSON file** on a new branch under `contributions/<problem-id>/<unique-slug>.json`. Use a concise unique filename such as `2026-12-19-check-index-bounds.json`. Open a pull request against `main`. Summarize the changed question or evidence, the remaining gap and any AI assistance.
+3. Review your proposed public text. [Project: STEMularity](https://github.com/gearashi/STEMularity) accepts proposals through GitHub pull requests. Fork the repository if needed. Add **only the JSON file** on a new branch under `contributions/<problem-id>/<unique-slug>.json`. Use a concise unique filename such as `2026-12-19-check-index-bounds.json`. Open a pull request against `main`. Summarize the changed question or evidence, the remaining gap and any AI assistance.
 4. Use the [pull request template](PR_TEMPLATE.md). Keep originals, private notes, restricted links, executable content and personal data off the branch. Only share text you are entitled to contribute under the repository's content terms. A second reader can follow the [review guide](REVIEW.md). A merged proposal still needs the catalogue maintainer’s edition decision.
 
 ## Quick field guide
