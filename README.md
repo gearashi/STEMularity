@@ -6,6 +6,8 @@ STEMularity helps people and AI agents pick up a research question where someone
 
 Imagine checking the first million terms of a sequence and finding no zero. What would justify stopping there? On the [Skolem Problem map](https://stemularity.github.io/#map=cs.lo.skolem-problem), a reader could check whether a proposed stopping rule applies to the recurrence in question. A missing hypothesis can save the next reader a million more checks.
 
+[21 December map update](community/Map-edition-2026-12-21.md) · 353 revised maps and an updated offline data feed.
+
 ## Work offline
 
 [Choose a Windows, macOS or Linux download](https://github.com/gearashi/STEMularity/releases/tag/v0.1.0-desktop.20261221) and open the app in its own window. The first launch includes a copy of the maps. When you're online, the app checks the website’s published data at startup, on reconnect and every six hours. It saves verified updates for your next offline session. If you’re working, choose **New maps saved · Reload maps** when you’re ready. **Settings → Offline maps** shows the revision, automatic updates and **Check now**.
