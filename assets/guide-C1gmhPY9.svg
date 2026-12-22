@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 304" role="img" aria-labelledby="title">
+  <title id="title">A penguin following a trail across an open map</title>
+  <defs>
+    <linearGradient id="crown" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#176c62"/><stop offset="1" stop-color="#123d40"/>
+    </linearGradient>
+    <linearGradient id="bill" x2="0.15" y2="1">
+      <stop stop-color="#ff9362"/><stop offset="1" stop-color="#ef5735"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="174" cy="279" rx="138" ry="10" fill="#2d7267" opacity=".12"/>
+  <g fill="#ed6741" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 243l-3 22q-25 0-28 12 7 6 41 0l6-30m51 2 5 17q-21 1-22 12 12 6 44-1l-8-31"/>
+  </g>
+  <path fill="#133c40" d="M216 192q42 49 106 5-2 24-46 41l24-3q-45 34-99 18z"/>
+  <path fill="#176257" d="M245 215q39 8 77-18-13 28-68 30z"/>
+  <path fill="url(#crown)" d="M81 160C60 87 96 29 171 29q-16-6-9-14 8-7 35 12 36-29 41-16 3 10-18 25c48 23 59 74 51 124-6 41 5 74-38 94-32 16-117 12-135-17Z"/>
+  <path fill="#fbfcf4" d="M84 146c-9-37 6-81 37-81 15 0 24 7 33 20 16-39 82-41 92 28 8 55-26 74-28 118l-75 6Z"/>
+  <path fill="#dceee5" d="M239 84q24 50-40 79l25 9q40-36 15-88z"/>
+  <g fill="#122e32">
+    <ellipse cx="117" cy="109" rx="8.3" ry="12"/><ellipse cx="190" cy="105" rx="8.6" ry="12.5"/>
+  </g>
+  <g fill="#fff"><circle cx="114" cy="105" r="3"/><circle cx="187" cy="101" r="3"/></g>
+  <path fill="#ffa37b" opacity=".65" d="M200 121q18-7 20 1t-17 7q-12-1-3-8M95 121q11-5 13 2t-12 5q-8-2-1-7"/>
+  <path d="M88 134q40 29 77 3l1-8Z" fill="#d94a2f"/>
+  <path d="M165 132c-11 5-56 10-84 1-9-3-6-10 4-11l50-7c14-2 26 2 30 17z" fill="url(#bill)"/>
+  <path d="m97 126 36-5" stroke="#ffb78a" stroke-linecap="round" stroke-width="3"/>
+  <path fill="#0f4142" d="M90 137q-42 8-53 60l44 18 30-57z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fffcf0" stroke="#125851" stroke-width="4" d="m26 139 77 26 62-15 85 21-18 91-72-17-56 14-55-24z"/>
+    <path fill="#dfede2" d="m103 167 60-14-5 90-53 13z"/>
+    <path fill="#f8e8be" d="m28 142 73 25 2 89-52-23z"/>
+    <path d="M56 200q32-31 47-15t32 6q22-17 42-18t52 23" fill="none" stroke="#94c3b3" stroke-width="7"/>
+    <path d="m65 216 36 17m7-55 20-4m48 54 36 10" stroke="#7ca699" stroke-width="2.5" opacity=".7"/>
+    <path fill="none" stroke="#09655c" stroke-width="3.6" stroke-dasharray="4 7" d="M72 181q5 31 37 34t30-24c-11-24-26 10 1 23s46-27 61-26"/>
+    <circle cx="72" cy="181" r="5" fill="#12695d"/>
+    <path stroke="#e65d36" stroke-width="6" d="m194 179 14 16m1-15-16 14"/>
+  </g>
+  <path fill="#134747" d="M47 170q17 1 24 20-2 21-26 21-23-3-20-23 3-17 22-18"/>
+  <path fill="#1f7064" d="M25 187q1-26 32-14 12 6 13 16-29-15-45-2"/>
+  <path fill="#113c40" d="M258 156q28 4 27 34-2 43-77 45-12-1-7-11-15-1-9-14 2-8 36-24l6-15z"/>
+  <path fill="#17665c" d="M249 153q24 1 29 27 3 30-72 43-19 3-15-11 2-9 30-24l9-21z"/>
+  <path fill="none" d="M244 201q-8 8-39 15" stroke="#2a8071" stroke-width="5" stroke-linecap="round"/>
+</svg>
