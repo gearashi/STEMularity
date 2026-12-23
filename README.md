@@ -32,12 +32,12 @@ Prefer a surprise? In [Quick start](https://stemularity.github.io/#page=list), c
 
 ## How much is here?
 
-The December 2026 edition has **293,602 catalogue entries**. Most still need work. Several entries can point to the same underlying question.
+The December 2026 edition has **293,042 catalogue entries**. Most still need work. Several entries can point to the same underlying question.
 
 | Entries | What they cover |
 | ---: | --- |
 | 99,261 | The base catalogue includes [3,233 compiled maps](https://stemularity.github.io/#coverage=compiled), [61,098 partial records and five drafts](https://stemularity.github.io/#coverage=partial), plus entries with little or no map content. |
-| 194,341 | [Provisional ColdHarvest leads](https://stemularity.github.io/#coverage=topics) still need checks against the original question, its attribution and possible matches in the catalogue. |
+| 193,781 | [Provisional ColdHarvest leads](https://stemularity.github.io/#coverage=topics) still need checks against the original question, its attribution and possible matches in the catalogue. |
 
 A compiled map can have missing papers. A solved problem can still have open checks on a particular argument. Keep the status of each item separate from the verdict on the whole question.
 
